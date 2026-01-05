@@ -1,5 +1,5 @@
 #pragma once
-#include "../notyetwut/padscore.h"
+
 #include <coreinit/alarm.h>
 #include <coreinit/context.h>
 #include <padscore/wpad.h>
@@ -75,11 +75,11 @@ public:
     //! IntervalAlarmHandler_Q3_2nw3snd13RemoteSpeakerSFP7OSAlarmP9OSContext
     static void IntervalAlarmHandler(OSAlarm* alarm, OSContext*);
     //! SpeakerOnCallback__Q3_2nw3snd13RemoteSpeakerSFiT1
-    static void SpeakerOnCallback(WPADChan chan, int32_t result);
+    static void SpeakerOnCallback(WPADChan chan, WPADError result);
     //! SpeakerOffCallback__Q3_2nw3snd13RemoteSpeakerSFiT1
-    static void SpeakerOffCallback(WPADChan chan, int32_t result);
+    static void SpeakerOffCallback(WPADChan chan, WPADError result);
     //! SpeakerPlayCallback__Q3_2nw3snd13RemoteSpeakerSFiT1
-    static void SpeakerPlayCallback(WPADChan chan, int32_t result);
+    static void SpeakerPlayCallback(WPADChan chan, WPADError result);
 
     //! Fields
 public:

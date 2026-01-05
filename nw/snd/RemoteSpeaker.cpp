@@ -131,7 +131,7 @@ void nw::snd::RemoteSpeaker::IntervalAlarmHandler(OSAlarm* alarm, OSContext*) {
     speaker->m_intervalAlarmRunning = false;
 }
 
-void nw::snd::RemoteSpeaker::SpeakerOnCallback(WPADChan chan, int32_t result) {
+void nw::snd::RemoteSpeaker::SpeakerOnCallback(WPADChan chan, WPADError result) {
     auto* speakerManager = internal::RemoteSpeakerManager::GetInstance();
     auto* speaker = speakerManager->GetRemoteSpeaker(chan);
     if (result == 0) {
@@ -148,15 +148,15 @@ void nw::snd::RemoteSpeaker::SpeakerOnCallback(WPADChan chan, int32_t result) {
     speaker->m_cmdInProgress = false;
 }
 
-void nw::snd::RemoteSpeaker::SpeakerOffCallback(WPADChan chan, int32_t result) {
+void nw::snd::RemoteSpeaker::SpeakerOffCallback(WPADChan chan, WPADError result) {
     auto* speakerManager = internal::RemoteSpeakerManager::GetInstance();
     auto* speaker = speakerManager->GetRemoteSpeaker(chan);
-    if (result == 0)
+    if (result == WPAD_ERROR_NONE)
     {
         speaker->m_mode = SpeakerMode::OFF;
         speaker->NotifyCallback(chan, 0);
     }
-    else if (result == -2) {
+    else if (result == WPAD_ERROR_NOT_READY) {
         speaker->m_nextCmd = SpeakerCommand::FINALIZE;
     } else {
         speaker->m_mode = SpeakerMode::UNKNOWN;
@@ -165,15 +165,15 @@ void nw::snd::RemoteSpeaker::SpeakerOffCallback(WPADChan chan, int32_t result) {
     speaker->m_cmdInProgress = false;
 }
 
-void nw::snd::RemoteSpeaker::SpeakerPlayCallback(WPADChan chan, int32_t result) {
+void nw::snd::RemoteSpeaker::SpeakerPlayCallback(WPADChan chan, WPADError result) {
     auto* speakerManager = internal::RemoteSpeakerManager::GetInstance();
     auto* speaker = speakerManager->GetRemoteSpeaker(chan);
-    if (result == 0)
+    if (result == WPAD_ERROR_NONE)
     {
         speaker->m_mode = SpeakerMode::PLAY;
         speaker->NotifyCallback(chan, 0);
     }
-    if (result == -2) {
+    else if (result == WPAD_ERROR_NOT_READY) {
         speaker->m_nextCmd = SpeakerCommand::PLAY;
     } else {
         speaker->m_mode = SpeakerMode::UNKNOWN;
