@@ -1,6 +1,9 @@
 #include "RemoteSpeakerManager.h"
 #include "../notyetwut/sndcore2.h"
 
+static nw::snd::internal::RemoteSpeakerManager s_instance;
+static BOOL s_initialized;
+
 nw::snd::internal::RemoteSpeakerManager::RemoteSpeakerManager() {
     for (auto i = 0; i < 4; ++i) {
         m_speakers[i].m_channel = static_cast<WPADChan>(i);

@@ -27,10 +27,6 @@ public:
     WUT_UNKNOWN_BYTES(7);
     OSAlarm m_alarm;
     RemoteSpeaker m_speakers[4];
-    // Non-exports
-private:
-    static RemoteSpeakerManager s_instance;
-    static BOOL s_initialized;
 };
 
 WUT_CHECK_OFFSET(RemoteSpeakerManager, 0x00, m_initialized);
