@@ -211,9 +211,9 @@ void nw::snd::RemoteSpeaker::UpdateStreamData(const int16_t* samples) {
         BOOL canSendStreamData = WPADCanSendStreamData(m_channel);
         if (canSendStreamData == FALSE)
             return;
-        bool continuing = m_firstStream;
+        const bool firstStream = m_firstStream;
         m_firstStream = false;
-        WENCGetEncodeData(&m_encodeParams, continuing ^ 1, samples, 40, adpcmData);
+        WENCGetEncodeData(&m_encodeParams, WENCMode(firstStream ^ 1), samples, 40, adpcmData);
         auto result = WPADSendStreamData(m_channel, adpcmData, 20);
         if (result != 0) {
             m_mode = SpeakerMode::UNKNOWN;
