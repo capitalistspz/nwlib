@@ -124,7 +124,7 @@ void nw::snd::RemoteSpeaker::ContinueAlarmHandler(OSAlarm* alarm, OSContext* con
 }
 
 void nw::snd::RemoteSpeaker::IntervalAlarmHandler(OSAlarm* alarm, OSContext*) {
-    auto* speaker = reinterpret_cast<RemoteSpeaker*>(OSGetAlarmUserData(alarm));
+    auto* speaker = static_cast<RemoteSpeaker*>(OSGetAlarmUserData(alarm));
     if (speaker->m_intervalAlarmRunning) {
         OSCancelAlarm(&speaker->m_continueAlarm);
         speaker->m_continueAlarmRunning = false;
@@ -135,12 +135,12 @@ void nw::snd::RemoteSpeaker::IntervalAlarmHandler(OSAlarm* alarm, OSContext*) {
 void nw::snd::RemoteSpeaker::SpeakerOnCallback(WPADChan chan, WPADError result) {
     auto* speakerManager = internal::RemoteSpeakerManager::GetInstance();
     auto* speaker = speakerManager->GetRemoteSpeaker(chan);
-    if (result == 0) {
+    if (result == WPAD_ERROR_NONE) {
         speaker->m_firstStream = true;
         OSBlockSet(&speaker->m_encodeParams, 0, 32);
         speaker->m_nextCmd = SpeakerCommand::PLAY;
         speaker->m_mode = SpeakerMode::ON;
-    } else if (result == -2) {
+    } else if (result == WPAD_ERROR_NOT_READY) {
         speaker->m_nextCmd = SpeakerCommand::INITIALIZE;
     } else {
         speaker->m_mode = SpeakerMode::UNKNOWN;
@@ -215,7 +215,7 @@ void nw::snd::RemoteSpeaker::UpdateStreamData(const int16_t* samples) {
         m_firstStream = false;
         WENCGetEncodeData(&m_encodeParams, WENCMode(firstStream ^ 1), samples, 40, adpcmData);
         auto result = WPADSendStreamData(m_channel, adpcmData, 20);
-        if (result != 0) {
+        if (result != WPAD_ERROR_NONE) {
             m_mode = SpeakerMode::UNKNOWN;
             m_nextCmd = SpeakerCommand::INITIALIZE;
             InitParam();
