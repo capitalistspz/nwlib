@@ -1,5 +1,5 @@
 #include "RemoteSpeakerManager.h"
-#include "../notyetwut/sndcore2.h"
+#include <sndcore2/rmt.h>
 
 static nw::snd::internal::RemoteSpeakerManager s_instance;
 static BOOL s_initialized;

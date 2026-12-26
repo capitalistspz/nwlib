@@ -1,5 +1,4 @@
 #include "Thread.h"
-#include "../notyetwut/thread.h"
 
 namespace nw {
 namespace ut {
@@ -12,14 +11,14 @@ Thread::Thread(ThreadHandler* handler) {
 
 bool Thread::Create(Thread::CreateArg* arg) {
     m_createArg = *arg;
-    const auto result = altered::OSCreateThread(m_thread,
-                                                ThreadFunc,
-                                                0,
-                                                this,
-                                                (uint8_t*) (arg->stack) + arg->stackSize,
-                                                arg->stackSize,
-                                                arg->priority,
-                                                arg->attributes);
+    const auto result = OSCreateThread(m_thread,
+                                       ThreadFunc,
+                                       0,
+                                       this,
+                                       (uint8_t*) (arg->stack) + arg->stackSize,
+                                       arg->stackSize,
+                                       arg->priority,
+                                       arg->attributes);
     if (result != 0 && arg->attributes) {
         OSSetThreadName(m_thread, arg->name);
     }
@@ -68,7 +67,6 @@ void Thread::Wakeup() {
 void Thread::Exit() {
     OSExitThread(0);
 }
-
 
 
 }// namespace ut
