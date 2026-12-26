@@ -114,6 +114,7 @@ void nw::snd::RemoteSpeaker::InitParam() {
 void nw::snd::RemoteSpeaker::NotifyCallback(WPADChan chan, int32_t result) {
     if (m_notificationAvailable && m_callback) {
         m_callback(chan, result);
+        m_callback = nullptr;
     }
 }
 
